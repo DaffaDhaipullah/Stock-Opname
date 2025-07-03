@@ -4,98 +4,71 @@
     <div class="section-header">
         <h1>Edit Data Barang</h1>
         <div class="ml-auto">
-            <a href="/barang" class="btn btn-secondary"><i class="fa fa-plus"></i> Kembali</a>
+            <a href="/barang" class="btn btn-secondary"><i class="fa fa-arrow-left"></i> Kembali</a>
         </div>
     </div>
 
     <div class="section-body">
         <form action="/barang/{{ $barang->id }}" method="POST" enctype="multipart/form-data">
-            @method('put')
             @csrf
+            @method('PUT')
             <div class="row">
                 <div class="col-lg-8">
                     <div class="card card-primary">
                         <div class="card-body">
                             <div class="form-group">
+                                <label>Tanggal</label>
+                                <input type="text" class="form-control" name="tgl_penambahan" readonly
+                                    value="{{ \Carbon\Carbon::parse($barang->created_at)->format('Y-m-d') }}">
+                            </div>
+
+                            <div class="form-group">
                                 <label>Nama Barang <span style="color: red">*</span></label>
                                 <input type="text" class="form-control" name="nm_barang"
-                                    value="{{ $barang->nm_barang }}">
+                                    value="{{ old('nm_barang', $barang->nm_barang) }}">
                                 @error('nm_barang')
                                     <div class="text-danger">{{ $message }}</div>
                                 @enderror
                             </div>
-                            <div class="form-group mb-0">
-                                <label>Deskripsi <span style="color: red">*</span></label>
-                                <textarea class="form-control" name="deskripsi" class="deskripsi">{{ $barang->deskripsi }}</textarea>
-                                @error('deskripsi')
+
+                            <div class="form-group">
+                                <label>Satuan <span style="color: red">*</span></label>
+                                <select class="form-control" name="merk_id">
+                                    <option value="">-- Pilih Satuan --</option>
+                                    @foreach ($merks as $merk)
+                                        <option value="{{ $merk->id }}"
+                                            {{ $merk->id == $barang->merk_id ? 'selected' : '' }}>
+                                            {{ $merk->merk }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                @error('merk_id')
                                     <div class="text-danger">{{ $message }}</div>
                                 @enderror
                             </div>
 
-                            <div class="row mt-3">
-                                <div class="col-4">
-                                    <label>Kategori <span style="color: red">*</span></label>
-                                    <select class="form-control" name="kategori_id">
-                                        @foreach ($kategories as $kategori)
-                                            @if (old('kategori_id', $barang->kategori_id) == $kategori->id)
-                                                <option value="{{ $kategori->id }}" selected>{{ $kategori->kategori }}
-                                                </option>
-                                            @else
-                                                <option value="{{ $kategori->id }}">{{ $kategori->kategori }}</option>
-                                            @endif
-                                        @endforeach
-                                    </select>
-                                    @error('kategori_id')
-                                        <div class="text-danger">{{ $message }}</div>
-                                    @enderror
-                                </div>
-                                <div class="col-4">
-                                    <label>Merek <span style="color: red">*</span></label>
-                                    <select class="form-control" name="merk_id">
-                                        @foreach ($merks as $merk)
-                                            @if (old('merk_id', $barang->merk_id) == $merk->id)
-                                                <option value="{{ $merk->id }}" selected>{{ $merk->merk }}
-                                                </option>
-                                            @else
-                                                <option value="{{ $merk->id }}">{{ $merk->merk }}</option>
-                                            @endif
-                                        @endforeach
-                                    </select>
-                                    @error('merk_id')
-                                        <div class="text-danger">{{ $message }}</div>
-                                    @enderror
-                                </div>
-                                <div class="col-4">
-                                    <label>Lokasi <span style="color: red">*</span></label>
-                                    <select class="form-control" name="lokasi_id">
-                                        @foreach ($lokasies as $lokasi)
-                                            @if (old('lokasi_id', $barang->lokasi_id) == $lokasi->id)
-                                                <option value="{{ $lokasi->id }}" selected>{{ $lokasi->lokasi }}
-                                                </option>
-                                            @else
-                                                <option value="{{ $lokasi->id }}">{{ $lokasi->lokasi }}</option>
-                                            @endif
-                                        @endforeach
-                                    </select>
-                                    @error('lokasi_id')
-                                        <div class="text-danger">{{ $message }}</div>
-                                    @enderror
-                                </div>
+                            <div class="form-group">
+                                <label>Stok Barang <span style="color: red">*</span></label>
+                                <input type="number" class="form-control" name="stok"
+                                    value="{{ old('stok', $barang->stok) }}">
+                                @error('stok')
+                                    <div class="text-danger">{{ $message }}</div>
+                                @enderror
                             </div>
 
                         </div>
                     </div>
                 </div>
+
                 <div class="col-lg-4">
                     <div class="card card-primary">
                         <div class="card-body">
                             <div class="form-group">
                                 <img src="{{ asset('storage/' . $barang->gambar) }}"
                                     class="img-preview img-fluid mb-3 mt-2" id="preview"
-                                    style="border-radius: 5px; max-height:300px; overflow:hidden;"><br>
+                                    style="border-radius: 5px; max-height:300px;">
                                 <label>Gambar <span style="color: red">*</span></label>
-                                <input type="file" class="form-control" name="gambar" id="gambar"
-                                    onchange="previewImage()">
+                                <input type="file" class="form-control" name="gambar" onchange="previewImage()">
                                 @error('gambar')
                                     <div class="text-danger">{{ $message }}</div>
                                 @enderror
@@ -103,24 +76,19 @@
                         </div>
                     </div>
 
-                    <button type="submit" class="btn btn-primary float-right">Simpan</button>
+                    <button type="submit" class="btn btn-primary float-right">Update</button>
                 </div>
             </div>
         </form>
     </div>
 
-    <!-- Preview Image -->
+    <!-- Preview Image Script -->
     <script>
         function previewImage() {
-            var preview = document.getElementById('preview');
-            var fileInput = document.getElementById('gambar');
-            var file = fileInput.files[0];
-            var reader = new FileReader();
-
-            reader.onload = function(e) {
-                preview.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
+            const image = document.querySelector('input[name=gambar]').files[0];
+            if (image) {
+                document.getElementById('preview').src = URL.createObjectURL(image);
+            }
         }
     </script>
 @endsection

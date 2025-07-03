@@ -92,7 +92,7 @@ class BarangController extends Controller
     
         return view('barang.show', [
             'barang' => $barang,
-        ]);
+        ]); 
     }
 
     public function edit(string $id)
@@ -106,54 +106,54 @@ class BarangController extends Controller
         ]);
     }
 
-    public function update(Request $request, string $id)
-    {
-        $barang = Barang::findOrFail($id);
+public function update(Request $request, string $id)
+{
+    $barang = Barang::findOrFail($id);
 
-        $validator = Validator::make($request->all(), [
-            'gambar' => 'nullable|mimes:jpeg,jpg,png',
-            'nm_barang' => 'required',
-            'deskripsi' => 'required',
-            'kategori_id' => 'required',
-            'merk_id' => 'required',
-            'lokasi_id' => 'required'
-        ], [
-            'gambar.mimes' => 'Format gambar yang diizinkan: jpeg, jpg, png.',
-            'nm_barang.required' => 'Form wajib diisi!',
-            'deskripsi.required' => 'Form wajib diisi!',
-            'kategori_id.required' => 'Form wajib dipilih!',
-            'merk_id.required' => 'Form wajib dipilih!',
-            'lokasi_id.required' => 'Form wajib dipilih!',
-        ]);
+    $validator = Validator::make($request->all(), [
+        'gambar' => 'nullable|mimes:jpeg,jpg,png',
+        'nm_barang' => 'required',
+        'merk_id' => 'required',
+        'stok' => 'required|integer|min:0',
+    ], [
+        'gambar.mimes' => 'Format gambar yang diizinkan: jpeg, jpg, png.',
+        'nm_barang.required' => 'Form wajib diisi!',
+        'merk_id.required' => 'Form wajib dipilih!',
+        'stok.required' => 'Form wajib diisi!',
+        'stok.integer' => 'Stok harus berupa angka!',
+        'stok.min' => 'Stok tidak boleh negatif!',
+    ]);
 
-        if ($validator->fails()) {
-            return back()->withErrors($validator)->withInput();
-        }
-
-        $gambar = $barang->gambar;
-        if ($request->hasFile('gambar')) {
-            if ($barang->gambar && Storage::disk('public')->exists($barang->gambar)) {
-                Storage::disk('public')->delete($barang->gambar);
-            }
-
-            $path = 'gambar/';
-            $file = $request->file('gambar');
-            $extension = $file->getClientOriginalExtension();
-            $fileName = uniqid() . '.' . $extension;
-            $gambar = $file->storeAs($path, $fileName, 'public');
-        }
-
-        $barang->update([
-            'nm_barang' => $request->nm_barang,
-            'deskripsi' => $request->deskripsi,
-            'gambar' => $gambar,
-            'kategori_id' => $request->kategori_id,
-            'merk_id' => $request->merk_id,
-            'lokasi_id' => $request->lokasi_id,
-        ]);
-
-        return redirect('/barang')->with('success', 'Berhasil memperbarui data barang');
+    if ($validator->fails()) {
+        return back()->withErrors($validator)->withInput();
     }
+
+    $gambar = $barang->gambar;
+
+    // Cek jika user upload gambar baru
+    if ($request->hasFile('gambar')) {
+        if ($barang->gambar && Storage::disk('public')->exists($barang->gambar)) {
+            Storage::disk('public')->delete($barang->gambar);
+        }
+
+        $path = 'gambar/';
+        $file = $request->file('gambar');
+        $extension = $file->getClientOriginalExtension();
+        $fileName = uniqid() . '.' . $extension;
+        $gambar = $file->storeAs($path, $fileName, 'public');
+    }
+
+    $barang->update([
+        'nm_barang' => $request->nm_barang,
+        'tgl_penambahan' => $request->tgl_penambahan ?? $barang->tgl_penambahan,
+        'gambar' => $gambar,
+        'merk_id' => $request->merk_id,
+        'stok' => $request->stok,
+    ]);
+
+    return redirect('/barang')->with('success', 'Berhasil memperbarui data barang');
+}
+
 
     public function destroy(string $id)
     {
