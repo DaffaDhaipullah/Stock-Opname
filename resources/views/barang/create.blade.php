@@ -28,9 +28,9 @@
                                 @enderror
                             </div>
                             <div class="form-group">
-                                <label>Merek <span style="color: red">*</span></label>
+                                <label>Satuan <span style="color: red">*</span></label>
                                 <select class="form-control" name="merk_id">
-                                    <option value="" selected>-- Pilih Merek -- </option>
+                                    <option value="" selected>-- Pilih Satuan -- </option>
                                     @foreach ($merks as $merk)
                                         <option value="{{ $merk->id }}">{{ $merk->merk }}</option>
                                     @endforeach

@@ -11,22 +11,26 @@
                 <span>Dashboard</span></a>
         </li>
 
-        @if (auth()->user()->role->role == 'admin')
+        @if (auth()->user()->role->role == 'barista')
             <li class="menu-header">Data Master</li>
             <li><a class="nav-link" href="/barang"><i class="fa fa-solid fa-cubes-stacked"></i>
                     <span>Barang</span></a>
             </li>
+            <li><a class="nav-link" href="/penyesuaian"><i class="fa fa-solid fa-file-arrow-down"></i>
+                    <span>Penyesuaian Barang</span></a>
+            </li>
+
             {{-- <li><a class="nav-link" href="/kategori"><i class="fa fa-solid fa-list"></i>
                     <span>Kategori</span></a>
             </li> --}}
-            <li><a class="nav-link" href="/merk"><i class="fa fa-regular fa-copyright"></i>
+            {{-- <li><a class="nav-link" href="/merk"><i class="fa fa-regular fa-copyright"></i>
                     <span>Data Satuan</span></a>
-            </li>
+            </li> --}}
             {{-- <li><a class="nav-link" href="/lokasi"><i class="fa fa-solid fa-school"></i>
                     <span>Lokasi</span></a>
             </li> --}}
 
-            <li class="menu-header">Pelaporan</li>
+            {{-- <li class="menu-header">Pelaporan</li>
             <li><a class="nav-link" href="/pelaporan-masuk"><i class="fa fa-solid fa-file-arrow-down"></i>
                     <span>Pelaporan masuk</span></a>
             </li>
@@ -40,7 +44,7 @@
             </li>
             <li><a class="nav-link" href="/laporan-perbaikan"><i class="fa fa-regular fa-file-pdf"></i>
                     <span>Laporan Perbaikan</span></a>
-            </li>
+            </li> --}}
         @else
             <li class="menu-header">Data Master</li>
             <li><a class="nav-link" href="/barang"><i class="fa fa-solid fa-cubes-stacked"></i>

@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Barang;
 use App\Models\Lokasi;
-use App\Models\Pelaporan;
-use Illuminate\Http\Request;
+use App\Models\StockAdjustment;
+use App\Models\StockOpname;
 use App\Http\Controllers\Controller;
 
 class HomeController extends Controller
@@ -26,23 +26,17 @@ class HomeController extends Controller
      * @return \Illuminate\Contracts\Support\Renderable
      */
     public function index()
-    {
-        $totalInventaris    = Barang::count();
-        $totalLokasi        = Lokasi::count();
-        $pelaporanPending   = Pelaporan::where('status', 'menunggu')->count();
-        $pelaporanSelesai   = Pelaporan::where('status', 'selesai')->count();
-        $pendings           = Pelaporan::where('status', 'menunggu')->get();
-        $dikerjakans        = Pelaporan::where('status', 'sedang diperbaiki')->get();
-        $cekPelaporan       = Pelaporan::orderBy('id', 'DESC')->get();
+{
+    $totalInventaris = Barang::count();
+    $totalPenyesuaian = StockAdjustment::count();
+    $totalOpname = StockOpname::count();
+    $stockOpnames = StockOpname::with('details')->latest()->take(5)->get();
 
-        return view('home', [
-            'totalInventaris'   => $totalInventaris,
-            'totalLokasi'       => $totalLokasi,
-            'pelaporanPending'  => $pelaporanPending,
-            'pelaporanSelesai'  => $pelaporanSelesai,
-            'pendings'          => $pendings,
-            'dikerjakans'       => $dikerjakans,
-            'cekPelaporans'     => $cekPelaporan
-        ]);
-    }
+    return view('home', compact(
+        'totalInventaris',
+        'totalPenyesuaian',
+        'totalOpname',
+        'stockOpnames'
+    ));
+}
 }

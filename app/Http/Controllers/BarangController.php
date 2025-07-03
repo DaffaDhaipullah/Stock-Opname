@@ -4,8 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Merk;
 use App\Models\Barang;
-use App\Models\Lokasi;
-use App\Models\Feedback;
 use App\Models\Kategori;
 use App\Models\Pelaporan;
 use Endroid\QrCode\QrCode;
@@ -28,7 +26,6 @@ class BarangController extends Controller
         return view('barang.create', [
             'kategories' => Kategori::all(),
             'merks' => Merk::all(),
-            'lokasies' => Lokasi::all()
         ]);
     }
 
@@ -92,11 +89,9 @@ class BarangController extends Controller
         $barang = Barang::findOrFail($id);
     
         // Ambil pelaporan lengkap dengan relasi feedback-nya
-        $pelaporans = Pelaporan::with('feedback')->where('barang_id', $barang->id)->get();
     
         return view('barang.show', [
             'barang' => $barang,
-            'pelaporans' => $pelaporans,
         ]);
     }
 
@@ -108,7 +103,6 @@ class BarangController extends Controller
             'barang' => $barang,
             'kategories' => Kategori::all(),
             'merks' => Merk::all(),
-            'lokasies' => Lokasi::all()
         ]);
     }
 
