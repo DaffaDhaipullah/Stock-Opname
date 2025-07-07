@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jul 03, 2025 at 09:11 PM
+-- Generation Time: Jul 07, 2025 at 09:59 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -44,9 +44,11 @@ CREATE TABLE `barangs` (
 --
 
 INSERT INTO `barangs` (`id`, `kd_barang`, `gambar`, `nm_barang`, `tgl_penambahan`, `merk_id`, `stok`, `created_at`, `updated_at`) VALUES
-(1, 'BRG-544614', 'gambar//68570c5ed3e43.jpg', 'Asep', '2025-06-22', 1, 0, '2025-06-21 12:47:42', '2025-06-21 12:47:42'),
 (2, 'BRG-039807', 'gambar//68571294af00c.jpg', 'Gelas', '2025-06-22', 1, 30, '2025-06-21 13:14:12', '2025-07-03 18:53:08'),
-(3, 'BRG-955248', 'gambar//6859507b97da1.jpg', 'Kopi', '2025-06-23', 2, 10, '2025-06-23 06:02:54', '2025-07-03 19:02:47');
+(3, 'BRG-955248', 'gambar//6859507b97da1.jpg', 'Kopi', '2025-06-23', 2, 17, '2025-06-23 06:02:54', '2025-07-06 08:13:26'),
+(4, 'BRG-450250', 'gambar//6866dee357af4.jpeg', 'Sedotan', '2025-07-04', 1, 20, '2025-07-03 19:49:57', '2025-07-03 19:59:58'),
+(5, 'BRG-082220', 'gambar//6866e0e8751b1.jpg', 'Plastik', '2025-07-04', 1, 10, '2025-07-03 19:58:32', '2025-07-03 20:07:49'),
+(6, 'BRG-265692', 'gambar//686a30c82bd5c.jpeg', 'Susu Fresh Milk', '2025-07-06', 1, 24, '2025-07-06 08:16:08', '2025-07-06 08:16:57');
 
 -- --------------------------------------------------------
 
@@ -167,7 +169,8 @@ CREATE TABLE `merks` (
 INSERT INTO `merks` (`id`, `merk`, `created_at`, `updated_at`) VALUES
 (1, 'Pack', '2025-05-02 23:46:48', '2025-06-21 13:17:11'),
 (2, 'Kg', '2025-06-23 06:01:44', '2025-06-23 06:01:44'),
-(3, 'Bungkus', '2025-06-23 06:01:52', '2025-06-23 06:01:52');
+(3, 'Bungkus', '2025-06-23 06:01:52', '2025-06-23 06:01:52'),
+(4, 'Liter', '2025-07-06 08:14:23', '2025-07-06 08:14:23');
 
 -- --------------------------------------------------------
 
@@ -289,8 +292,8 @@ CREATE TABLE `roles` (
 --
 
 INSERT INTO `roles` (`id`, `role`, `created_at`, `updated_at`) VALUES
-(1, 'admin', '2025-05-02 23:46:48', '2025-05-02 23:46:48'),
-(2, 'user', '2025-05-02 23:46:48', '2025-05-02 23:46:48');
+(1, 'barista', '2025-05-02 23:46:48', '2025-05-02 23:46:48'),
+(2, 'admin', '2025-05-02 23:46:48', '2025-05-02 23:46:48');
 
 -- --------------------------------------------------------
 
@@ -313,7 +316,9 @@ CREATE TABLE `stock_adjustments` (
 --
 
 INSERT INTO `stock_adjustments` (`id`, `barang_id`, `tipe`, `jumlah`, `keterangan`, `created_at`, `updated_at`) VALUES
-(3, 3, 'pengurangan', 9, 'Pemakaian', '2025-07-03 19:02:47', '2025-07-03 19:02:47');
+(4, 3, 'pengurangan', 2, 'Pemakaian', '2025-07-03 19:37:15', '2025-07-03 19:37:15'),
+(5, 4, 'pengurangan', 12, 'Pemakaian', '2025-07-03 19:59:12', '2025-07-03 19:59:12'),
+(6, 6, 'penambahan', 12, 'Membeli', '2025-07-06 08:16:57', '2025-07-06 08:16:57');
 
 -- --------------------------------------------------------
 
@@ -335,7 +340,8 @@ INSERT INTO `stock_opnames` (`id`, `created_at`, `updated_at`) VALUES
 (1, '2025-06-22 06:02:00', '2025-06-22 06:02:00'),
 (2, '2025-06-23 06:04:04', '2025-06-23 06:04:04'),
 (3, '2025-06-23 07:09:04', '2025-06-23 07:09:04'),
-(4, '2025-06-23 14:17:28', '2025-06-23 14:17:28');
+(4, '2025-06-23 14:17:28', '2025-06-23 14:17:28'),
+(5, '2025-07-03 19:59:58', '2025-07-03 19:59:58');
 
 -- --------------------------------------------------------
 
@@ -365,7 +371,8 @@ INSERT INTO `stock_opname_details` (`id`, `stock_opname_id`, `barang_id`, `stok_
 (4, 3, 2, 18, 25, 7, '2025-06-23 07:09:04', '2025-06-23 07:09:04'),
 (5, 3, 3, 15, 12, -3, '2025-06-23 07:09:04', '2025-06-23 07:09:04'),
 (6, 4, 2, 25, 30, 5, '2025-06-23 14:17:28', '2025-06-23 14:17:28'),
-(7, 4, 3, 12, 19, 7, '2025-06-23 14:17:28', '2025-06-23 14:17:28');
+(7, 4, 3, 12, 19, 7, '2025-06-23 14:17:28', '2025-06-23 14:17:28'),
+(8, 5, 4, 3, 20, 17, '2025-07-03 19:59:58', '2025-07-03 19:59:58');
 
 -- --------------------------------------------------------
 
@@ -390,8 +397,8 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `role_id`, `remember_token`, `created_at`, `updated_at`) VALUES
-(1, 'admin', 'admin@gmail.com', NULL, '$2y$12$5wC7yk44Iv9Cg9/esS54/Ovy4o9OaJbMwNTTidxRaNHeNJjpDtJou', 1, NULL, '2025-05-02 23:46:48', '2025-05-02 23:46:48'),
-(2, 'user', 'user@gmail.com', NULL, '$2y$12$t81jJLat4a7DfXLHvOa5Feo5RVR2kVlTMYFSGEWfnU8DOafetoig6', 2, NULL, '2025-05-02 23:46:48', '2025-05-02 23:46:48');
+(1, 'Admin', 'admin@gmail.com', NULL, '$2y$12$5wC7yk44Iv9Cg9/esS54/Ovy4o9OaJbMwNTTidxRaNHeNJjpDtJou', 2, NULL, '2025-05-02 23:46:48', '2025-05-02 23:46:48'),
+(2, 'Barista', 'barista@gmail.com', NULL, '$2y$12$t81jJLat4a7DfXLHvOa5Feo5RVR2kVlTMYFSGEWfnU8DOafetoig6', 1, NULL, '2025-05-02 23:46:48', '2025-05-02 23:46:48');
 
 --
 -- Indexes for dumped tables
@@ -515,7 +522,7 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `barangs`
 --
 ALTER TABLE `barangs`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `failed_jobs`
@@ -551,7 +558,7 @@ ALTER TABLE `lokasis`
 -- AUTO_INCREMENT for table `merks`
 --
 ALTER TABLE `merks`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `migrations`
@@ -581,19 +588,19 @@ ALTER TABLE `roles`
 -- AUTO_INCREMENT for table `stock_adjustments`
 --
 ALTER TABLE `stock_adjustments`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `stock_opnames`
 --
 ALTER TABLE `stock_opnames`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `stock_opname_details`
 --
 ALTER TABLE `stock_opname_details`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `users`

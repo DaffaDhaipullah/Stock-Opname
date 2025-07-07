@@ -11,8 +11,13 @@
         <div class="row">
             <div class="col">
                 <div class="card card-primary">
-                    <div class="card-header">
+                    <div class="card-header d-flex justify-content-between">
                         <h4>Tanggal Opname: {{ $so->created_at->format('d-m-Y H:i') }}</h4>
+
+                        <a href="{{ route('stock_opname.pdf', $so->id) }}"target="_blank">
+                            <button class="btn btn-primary">Cetak PDF</button>
+                        </a>
+
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">

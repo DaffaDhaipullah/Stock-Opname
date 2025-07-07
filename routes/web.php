@@ -44,6 +44,9 @@ Route::middleware('auth')->group(function () {
         Route::get('/stock-opname', [StockOpnameController::class, 'create'])->name('stock_opname.create');
         Route::post('/stock-opname/store', [StockOpnameController::class, 'store'])->name('stock_opname.store');
         Route::get('/stock-opname/{id}', [StockOpnameController::class, 'show'])->name('stock-opname.show');
+        Route::get('/stock-opname/pdf/{id}', [StockOpnameController::class, 'exportPdf'])->name('stock_opname.pdf');
+        Route::get('/stock-opname/pdf/{id}', [StockOpnameController::class, 'exportPdf'])->name('stock_opname.pdf');
+
 
     });
 });

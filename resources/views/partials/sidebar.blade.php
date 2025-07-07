@@ -1,6 +1,9 @@
 <aside id="sidebar-wrapper">
-    <div class="sidebar-brand">
-        <a href="/">Zhaa Coffee</a>
+    <div class="sidebar-brand d-flex align-items-center">
+        <div class="d-flex ml-5 mt-3">
+            <img src="logo.png" alt="" width="40" height="40">
+            <a href="/" class="ml-2">Social Area</a>
+        </div>
     </div>
     <div class="sidebar-brand sidebar-brand-sm">
         <a href="/">ZC</a>

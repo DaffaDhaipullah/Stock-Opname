@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Barang;
 use App\Models\StockOpname;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Validator;
 
 class StockOpnameController extends Controller
@@ -68,4 +69,15 @@ class StockOpnameController extends Controller
             'stok' => $barang->stok ?? null,
         ]);
     }
+
+     // Tambahkan di atas controller
+
+    public function exportPdf($id)
+    {
+        $so = StockOpname::with(['details.barang.merk'])->findOrFail($id);
+
+        $pdf = PDF::loadView('stock_opname.pdf', compact('so'));
+        return $pdf->download('StockOpname-' . $so->created_at->format('Ymd-His') . '.pdf');
+    }
+
 }

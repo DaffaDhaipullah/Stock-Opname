@@ -60,7 +60,7 @@
                                         </td>
                                         <td>{{ $opname->details->count() }} Barang</td>
                                         <td>
-                                            <a href="/cek-pelaporan/detail/{{ $opname->id }}"
+                                            <a href="stock-opname/{{ $opname->id }}"
                                                 class="btn btn-sm btn-info">Detail</a>
                                         </td>
                                     </tr>
