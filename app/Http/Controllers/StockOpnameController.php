@@ -40,7 +40,7 @@ class StockOpnameController extends Controller
             $barang = Barang::findOrFail($item['barang_id']);
             $stokLama = $barang->stok;
             $stokBaru = $item['stok_saat_ini'];
-            $selisih = $stokBaru - $stokLama;
+            $selisih = $stokLama - $stokBaru;
 
             // Update stok di tabel barang
             $barang->update(['stok' => $stokBaru]);

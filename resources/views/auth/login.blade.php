@@ -37,9 +37,11 @@
                                 /* Garis hitam di dalam huruf */
                             }
                         </style>
-
-
+                        
                         <div class="card card-primary shadow">
+                        <!-- <div class="text-center mt-3 mb-2">
+                            <img src="{{ asset('assets/img/logo.png') }}" alt="Logo"  style="width: 80px; height: 80px; object-fit: cover;" />
+                        </div> -->
                             <div class="card-header items-center">
                                 <h4>Sistem Stock Opname</h4>
                             </div>

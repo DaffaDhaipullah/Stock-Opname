@@ -44,7 +44,7 @@
                 <th>Nama Barang</th>
                 <th>Satuan</th>
                 <th>Stok Sebelumnya</th>
-                <th>Stok Sekarang</th>
+                <th>Stok Yang Digunakan</th>
                 <th>Selisih</th>
             </tr>
         </thead>

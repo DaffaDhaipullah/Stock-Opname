@@ -41,7 +41,7 @@
                                             <span class="input-group-text" id="merk_sistem" style="display: none;"></span>
                                         </div>
                                     </div>
-                                    <div class="col-lg-6"><label>Stok Saat Ini</label>
+                                    <div class="col-lg-6"><label>Stok Yang Digunakan</label>
                                         <div class="input-group">
                                             <input type="number" id="stok_saat_ini" class="form-control">
                                             <span class="input-group-text" id="merk_saat_ini" style="display: none;"></span>
@@ -64,7 +64,7 @@
                     <tr>
                         <th>Barang</th>
                         <th>Stok Lama</th>
-                        <th>Stok Saat Ini</th>
+                        <th>Stok Yang Digunakan</th>
                         <th>Selisih</th>
                         <th>Aksi</th>
                     </tr>

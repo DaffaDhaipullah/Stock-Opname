@@ -1,5 +1,5 @@
 <div class="footer-left">
-    &copy; ZhaaStore <span id="year"></span>
+    &copy; Prayanama Social Area <span id="year"></span>
 </div>
 <div class="footer-right">
 

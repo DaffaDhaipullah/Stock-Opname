@@ -4,7 +4,9 @@
     <div class="section-header">
         <h1>Data Barang</h1>
         <div class="ml-auto">
+            @if (auth()->user()->role->role == 'admin')
             <a href="/barang/create" class="btn btn-primary"><i class="fa fa-plus"></i> Tambah Produk</a>
+            @endif
         </div>
     </div>
 
@@ -27,7 +29,9 @@
                                         <th>Nama Barang</th>
                                         <th>Stok</th>
                                         <th>Status</th>
+                                        @if (auth()->user()->role->role == 'admin')
                                         <th>Opsi</th>
+                                        @endif
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -48,6 +52,7 @@
                                                     <span class="badge badge-success">Stok Aman</span>
                                                 @endif
                                             </td>
+                                            @if (auth()->user()->role->role == 'admin')
                                             <td>
                                                 <a href="/barang/{{ $barang->id }}"
                                                     class="btn btn-success btn-sm">Detail</a>
@@ -63,6 +68,7 @@
                                                     </button>
                                                 </form>
                                             </td>
+                                            @endif
                                         </tr>
                                     @endforeach
                                 </tbody>

@@ -1,7 +1,7 @@
 <aside id="sidebar-wrapper">
     <div class="sidebar-brand d-flex align-items-center">
         <div class="d-flex ml-5 mt-3">
-            <img src="logo.png" alt="" width="40" height="40">
+            <img src="{{asset('logo.png')}}" alt="" width="40" height="40">
             <a href="/" class="ml-2">Social Area</a>
         </div>
     </div>
@@ -17,7 +17,7 @@
         @if (auth()->user()->role->role == 'barista')
             <li class="menu-header">Data Master</li>
             <li><a class="nav-link" href="/barang"><i class="fa fa-solid fa-cubes-stacked"></i>
-                    <span>Barang</span></a>
+                    <span>Kelola Data Barang</span></a>
             </li>
             <li><a class="nav-link" href="/penyesuaian"><i class="fa fa-solid fa-file-arrow-down"></i>
                     <span>Penyesuaian Barang</span></a>
@@ -51,13 +51,13 @@
         @else
             <li class="menu-header">Data Master</li>
             <li><a class="nav-link" href="/barang"><i class="fa fa-solid fa-cubes-stacked"></i>
-                    <span>Barang</span></a>
+                    <span>Kelola Data Barang</span></a>
             </li>
             {{-- <li><a class="nav-link" href="/kategori"><i class="fa fa-solid fa-list"></i>
                     <span>Kategori</span></a>
             </li> --}}
-            <li><a class="nav-link" href="/merk"><i class="fa fa-regular fa-copyright"></i>
-                    <span>Data Satuan</span></a>
+            <!-- <li><a class="nav-link" href="/merk"><i class="fa fa-regular fa-copyright"></i>
+                    <span>Data Satuan</span></a> -->
             </li>
             <li><a class="nav-link" href="/penyesuaian"><i class="fa fa-solid fa-file-arrow-down"></i>
                     <span>Penyesuaian Barang</span></a>
